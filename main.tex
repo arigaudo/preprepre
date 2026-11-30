@@ -42,10 +42,10 @@
 \newcommand{\fillme}[1]{\textcolor{red}{#1}}   % marks what is still missing
 
 \newcommand{\myname}{Alberto Rigaudo}
-\newcommand{\addresslineone}{\fillme{Street and number}}
-\newcommand{\addresslinetwo}{\fillme{Postcode City}}
-\newcommand{\addresslinethree}{\fillme{Country}}
-\newcommand{\myphone}{+39 333 168 12322}
+\newcommand{\addresslineone}{\fillme{Via Provinciale Roaschia 19}}
+\newcommand{\addresslinetwo}{\fillme{12018}}
+\newcommand{\addresslinethree}{\fillme{Italy}}
+\newcommand{\myphone}{+39 333 168 1322}
 \newcommand{\myemail}{albertorigaudo@gmail.com}
 \newcommand{\proposaldate}{30th of November, 2026}
 \newcommand{\proposaltitle}{Following the Trace: Ski-Track Detection and
@@ -111,7 +111,7 @@
 \noindent
 \begin{minipage}[t]{0.66\textwidth}
   \raggedright
-  {\LARGE\bfseries \proposaltitle\par}
+  {\large\bfseries \proposaltitle\par}
   \vspace{0.4em}
   {\large\itshape Thesis Pre-proposal\par}
 \end{minipage}%
@@ -126,88 +126,76 @@
 %  BODY -- SAMPLE TEXT, REPLACE WITH YOUR OWN
 % =====================================================================
 
-\heading{Introduction}
+% =====================================================================
+% BODY -- CONTINUOUS RESEARCH PROPOSAL DRAFT
+% =====================================================================
+
 Survival after avalanche burial drops sharply after about 18 minutes
 \cite{procter2014,haegeli2011}. In Swiss records, completely buried victims
 found through a visible body part or piece of equipment survived in 85\% of
 cases, against 51\% when found by transceiver, largely because they were found
 sooner \cite{tschirky2000}. Rescue doctrine therefore starts from the
 last-seen point and visual clues \cite{icar2025}. Ski tracks are the most
-direct trace a skier leaves: in 2022, tracks entering a Colorado slide but not
-leaving it directed rescuers to a buried rider \cite{caic2022}. Tracks are
-visible in drone imagery from about 100\,m \cite{weber2017}, yet automatic
-extraction exists only for favourable light \cite{wyttenbach2026}, and, to my
-knowledge, no search system uses them as evidence.
+direct trace a skier leaves: they are visible in drone imagery from about
+100\,m \cite{weber2017}, yet automatic extraction remains sensitive to
+favourable lighting conditions \cite{wyttenbach2026}. To my knowledge,
+they have not yet been integrated into a learned, probabilistic UAV search
+framework for missing skiers.
 
-\heading{Objectives}
-\begin{itemize}
-  \item \textbf{RQ1:} Can ski tracks be segmented automatically in drone RGB
-    imagery across light and snow conditions, beyond contrast-based extraction
-    \cite{wyttenbach2026}?
-  \item \textbf{RQ2:} How does the probability of detecting tracks (RGB) and
-    people (thermal) on snow vary with altitude and light?
-  \item \textbf{RQ3:} Does a Bayesian search map using these measured
-    probabilities and track evidence find a missing skier faster, with less
-    ground falsely cleared, than standard search patterns?
-\end{itemize}
+This thesis investigates whether combining a deep-learning-based ski-track
+detector with a dynamically updated Bayesian search map can improve the
+localisation of missing skiers. The track detector will be developed as a
+learned image-segmentation model for identifying ski tracks in RGB aerial
+imagery. In parallel, detectors for visible people and other potential
+clues, such as backpacks, ski poles and jackets, will be investigated.
+Previous work has demonstrated human detection using combined RGB and
+thermal UAV imagery \cite{hinzmann2020}, as well as the integration of
+detector outputs into probabilistic search maps \cite{rudol2024}.
+Meera et al. model altitude-dependent sensor performance using a
+Gaussian-shaped function within an adaptive UAV search planner
+\cite{meera2019}. Building on this approach, I propose to experimentally
+measure the probability of detection (POD) rather than rely on fixed
+assumptions \cite{zhu2026}. A Gaussian model will be fitted to the measured
+POD as a function of flight altitude, and, where the data allow, lighting
+and snow conditions.
 
-\heading{Background and prior work}
-Bayesian search, where non-detections lower the probability of the cells
-observed, is well established \cite{bourgault2003,lin2009}. ETH work has
-planned target search with altitude-dependent sensing \cite{meera2019}, and
-deep-detector misses have been fed into such maps \cite{rudol2024}. Drones
-detect people in RGB and thermal imagery \cite{hinzmann2020}, but detection
-probabilities are assumed or fixed (0.95 in \cite{zhu2026}), not measured on
-snow. Clue evidence guided the AF447 wreck search \cite{stone2014} and robotic
-object search \cite{wixson1994}; a recent UAS framework updates search areas
-from clues only qualitatively, in simulation, leaving footprints to future
-work \cite{alarcon2026}. Drone transceiver search reaches sub-metre accuracy,
-but only within about 30\,m \cite{vetsch2025}. I previously built a thermal
-person classifier for UAV imagery \cite{rigaudo2026}.
+Two field campaigns will be conducted on gentle, avalanche-safe slopes near
+Davos, building on ETH and SLF experience with aerial snow measurements
+\cite{chies2024}. An RGB--thermal quadrotor will collect imagery at different
+altitudes, subject to site permissions and applicable FOCA regulations
+\cite{foca2026}. A GNSS-equipped skier will create tracks with known
+trajectories and endpoints, while volunteers will simulate visible missing
+persons; nobody will be buried. The collected images will provide annotated
+data for training and evaluating the ski-track segmentation model and
+person and clue detectors. My previous work on thermal person classification
+for UAV imagery provides a starting point for the latter
+\cite{rigaudo2026}.
 
-\heading{Methods and feasibility}
-\begin{itemize}
-  \item \textbf{WP1, field data:} two campaigns (2--4 days, January--March) on
-    gentle, avalanche-safe slopes at 1,900--2,500\,m near Davos, where ETH and
-    SLF already fly drones \cite{chies2024}. A commercial RGB--thermal
-    quadcopter flies at 30--120\,m within FOCA's open category
-    \cite{foca2026}. A skier carrying GNSS lays tracks with known end points;
-    volunteers lie on the surface, and nobody is buried.
-  \item \textbf{WP2, detectors:} a contrast-based baseline
-    \cite{wyttenbach2026} against a fine-tuned DeepLabV3+ network, already
-    applied to snow imagery \cite{hafner2022}; a YOLO person detector
-    pretrained on WiSARD's snow images \cite{broyles2022}.
-  \item \textbf{WP3, detection curves:} POD and false-alarm rate per class,
-    altitude and light, on held-out days.
-  \item \textbf{WP4, search map:} a single-target grid on swissALTI3D terrain
-    \cite{swisstopo2026}, updated by each observation's likelihood ratio.
-    Track ends concentrate probability, continuations spread it along the
-    track, and apparent gaps are weighted by measured POD. A hand-off rule
-    passes a small area to transceiver search \cite{vetsch2025}.
-  \item \textbf{WP5, evaluation:} Monte Carlo comparison against lawnmower
-    and fixed-POD baselines, plus replay of staged missing-skier runs.
-  \item \textbf{Risks:} weather (spare field days), weak detection at altitude
-    (the curves remain a result), no lab thermal drone (rental).
-\end{itemize}
+Using held-out field data, the POD and false-alarm rates will be calibrated
+for each detectable class across different altitudes and lighting
+conditions. During a search, the UAV's current altitude and estimated
+conditions will determine the appropriate POD for each observation.
+Consequently, a non-detection at an altitude with high POD will reduce the
+estimated probability of a person being present more strongly than one at
+an altitude with poor detection performance. The search map will also
+incorporate visual clues through Bayesian updates: for example, a detected
+backpack or ski pole will increase the probability of the missing skier
+having passed through nearby cells, according to the reliability and
+spatial relevance of that clue. Thus, the initial probability distribution
+will be informed by the last-seen point, ski-track geometry and detected
+clues, while subsequent detections and non-detections continuously update
+the belief map \cite{bourgault2003,lin2009,stone2014,wixson1994}.
 
-\heading{Timetable and milestones}
-A January start puts both campaigns in the snow season.
+The resulting single-target search map will be constructed on a grid using
+the swissALTI3D elevation model \cite{swisstopo2026}. Its performance will
+be evaluated through Monte Carlo simulations and staged field scenarios,
+comparing it with conventional lawnmower search patterns and Bayesian
+search using fixed detection probabilities. The main evaluation criteria
+will be the time required to locate a target and the area incorrectly
+declared searched. Where a buried victim carrying an avalanche transceiver
+is suspected, a small candidate area could additionally be handed over to
+a dedicated transceiver-localisation system \cite{vetsch2025}.
 
-\noindent
-\begin{tabularx}{\textwidth}{@{}l X l@{}}
-  \toprule
-  \textbf{Weeks} & \textbf{Work} & \textbf{Milestone}\\
-  \midrule
-  1--3   & Literature, site consent, simulator                 & \\
-  3--6   & Field campaign 1                                    & M1: dataset\\
-  6--11  & Detectors                                           & M2: detectors evaluated\\
-  9--12  & Field campaign 2 (held-out, staged runs)            & \\
-  11--14 & Detection curves                                    & M3: POD curves\\
-  13--20 & Search map, planner, hand-off                       & M4: working in simulation\\
-  20--24 & Evaluation                                          & M5: results\\
-  24--28 & Writing, buffer                                     & \\
-  \bottomrule
-\end{tabularx}
 
 % ---------------- References (not counted in the 500 words) ----------
 \printbibliography[heading=refs]
