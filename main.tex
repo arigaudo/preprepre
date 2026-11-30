@@ -30,7 +30,7 @@
             doi=false,isbn=false,url=false,eprint=true]{biblatex}
 \usepackage[hidelinks]{hyperref}
 \addbibresource{refs.bib}
-\renewcommand*{\bibfont}{\footnotesize}
+\renewcommand*{\bibfont}{\small}
 \setlength{\bibitemsep}{0pt}
 
 % ---------------------------------------------------------------------
@@ -135,36 +135,54 @@ minutes or less survived, against 43.9\% after 21--35 minutes
 \cite{haegeli2011}. Victims found through a visible body part or piece of
 equipment survived in 85\% of cases, against 51\% for those found by
 transceiver, mainly because they were found sooner \cite{tschirky2000}.
-Drones scan terrain quickly, but a search is only as good as its
-knowledge of what the camera could have seen.
+Drones scan terrain quickly, but a search is only as good as its knowledge of
+what the camera could have seen.
 
-The search can rely on established work. A gridded Bayesian map
-gives every cell a probability of containing the missing person; each time
-the drone looks at a cell and sees nothing, that probability falls according
-to the probability of detection (POD) and rises elsewhere
-\cite{bourgault2003}. Later work planned searches with an altitude-dependent
-POD \cite{meera2019}, and fed the misses of deep-learning
-detectors into such maps \cite{rudol2024}. In all of these, the POD
-is assumed or modelled, never measured on snow.
+The search can rely on established work. A gridded Bayesian map gives every
+cell a probability of containing the missing person; each time the drone looks
+at a cell and sees nothing, that probability falls according to the
+probability of detection (POD) and rises elsewhere \cite{bourgault2003}. Later
+work planned searches with an altitude-dependent POD \cite{meera2019}, and fed
+the misses of deep-learning detectors into such maps \cite{rudol2024}. In all
+of these, the POD is assumed or modelled, never measured on snow.
 
-My thesis would measure it. Flying an RGB--thermal drone at several
-altitudes within the Swiss open category \cite{foca2026}, I would record how
-often people, the clues they leave behind (skis, poles, backpacks,
-jackets) and possibly ski tracks are detected, together with the false-alarm
-rate. Volunteers would lie on the snow surface; nobody would be buried. Ski
-tracks are visible from about 100\,m \cite{weber2017}, yet they have been
-extracted automatically only by contrast-based methods in good light \cite{wyttenbach2026}.
+Ski tracks could add even more. Rescue doctrine starts the search from the
+last-seen point and from visual clues \cite{icar2025}, and for a skier nobody
+saw fall, the place where the tracks end is the closest thing to a last-seen
+point. Tracks are visible from about 100\,m \cite{weber2017}, but they have
+been read by eye or extracted with contrast-based methods that work only in
+good light \cite{wyttenbach2026}; to my knowledge, no learned detector has been
+used to find them, and no automated search has started from where they end.
 
-For detection I would build on Hinzmann, Cadena and colleagues at ETH, whose Rega-funded system fuses optical and thermal cameras with a
-RetinaNet detector to find people from a drone \cite{hinzmann2020}. I would
-fine-tune this detector on snow imagery and add clue classes next to people,
-drawing on my NTU project, a thermal person classifier for drone imagery.
+My thesis would therefore ask: how does the POD of people and of the clues
+they leave behind, such as skis, poles, backpacks and jackets, change with
+altitude, camera and light on snow? Does a gridded map using these measured
+values find a missing skier faster, and wrongly clear less ground, than one
+with a fixed POD? And, time permitting, can a learned network detect ski
+tracks reliably enough for the search to start where a track ends?
 
-This would yield detection curves for each target, camera and altitude.
-Replacing assumed values in the gridded map, they would let simulated
-searches show how much a measured POD shortens the time to find a skier, and how much ground a fixed POD wrongly marks as cleared.
+The first part of the thesis, while there is still snow, would be spent on
+field days. An RGB--thermal drone would fly at several altitudes within the
+Swiss open category \cite{foca2026} over volunteers lying on the surface,
+placed clues and tracks laid by a skier carrying GNSS, so that every image has
+known ground truth; nobody would be buried. For people and clues I would build
+on the work of Hinzmann, Cadena and colleagues at ETH, whose Rega-funded system
+fuses optical and thermal cameras with a RetinaNet detector to find people from
+a drone \cite{hinzmann2020}, fine-tuning it on snow imagery with clue classes
+added. The second part would turn these images into detection curves, plug
+them into the gridded map, and compare simulated searches against a fixed POD.
+
+The ski-track detector sets the length of the plan. If time allows, it would
+be developed early, so that the map starts where a track ends and everything
+else builds on it. Otherwise it would come last, trained on track images
+already taken during the field days. My NTU project, in which I detected
+people in thermal drone imagery through image processing, gives me a starting
+point for both. Natural milestones would be a labelled dataset after the field
+days, detection curves halfway through, a working search map in simulation,
+and, finally, the track detector tested on real images.
 
 % ---------------- References -----------------------------------------
+\clearpage
 \noindent\rule{0.25\textwidth}{0.4pt}\vspace{-0.4em}
 \printbibliography[heading=none]
 
