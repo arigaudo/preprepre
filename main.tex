@@ -17,7 +17,7 @@
 % =====================================================================
 \documentclass[12pt,a4paper]{article}
 
-\usepackage[a4paper,top=1.8cm,bottom=2.2cm,left=2cm,right=2cm]{geometry}
+\usepackage[a4paper,top=1.8cm,bottom=2.2cm,left=2.3cm,right=2.3cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -25,6 +25,7 @@
 \usepackage{graphicx}
 \usepackage{marvosym}        % \Mobilefone and \Letter icons, as in the sample
 \usepackage{xcolor}
+\usepackage{pdfrender}       % slightly heavier "ETH" in the logo stand-in
 \usepackage{parskip}         % blank line between paragraphs, no indent
 \usepackage{enumitem}
 \usepackage{booktabs}
@@ -61,11 +62,18 @@
 %  Logo: put eth_logo.pdf (or .png) next to this file to use the real
 %  logo; otherwise a plain-text stand-in is printed.
 % ---------------------------------------------------------------------
+% Stand-in: heavy slanted "ETH" + lighter slanted "zürich", sized like the
+% sample (about 35% of the text width).
+\newcommand{\ethlogotext}{%
+  {\fontfamily{phv}\fontsize{35}{35}\selectfont
+   {\fontseries{b}\fontshape{sl}\selectfont
+    \textpdfrender{TextRenderingMode=FillStroke,LineWidth=0.7pt}{ETH}}%
+   \hspace{0.14em}%
+   {\fontseries{m}\fontshape{sl}\selectfont zürich}}}
 \newcommand{\ethlogo}{%
-  \IfFileExists{eth_logo.pdf}{\includegraphics[width=0.82\linewidth]{eth_logo.pdf}}{%
-  \IfFileExists{eth_logo.png}{\includegraphics[width=0.82\linewidth]{eth_logo.png}}{%
-  {\fontfamily{phv}\fontsize{40}{40}\selectfont
-   \fontseries{b}\selectfont ETH\fontseries{m}\selectfont\,zürich}}}}
+  \IfFileExists{eth_logo.pdf}{\includegraphics[width=0.36\textwidth]{eth_logo.pdf}}{%
+  \IfFileExists{eth_logo.png}{\includegraphics[width=0.36\textwidth]{eth_logo.png}}{%
+  \ethlogotext}}}
 
 % ---------------------------------------------------------------------
 %  Page style and headings
@@ -92,11 +100,11 @@
 
 % ---------------- Header: logo left, contact block right -------------
 \noindent
-\begin{minipage}[c]{0.52\textwidth}
+\begin{minipage}[c]{0.5\textwidth}
   \ethlogo
 \end{minipage}%
-\begin{minipage}[c]{0.48\textwidth}
-  \raggedleft\itshape\large
+\begin{minipage}[c]{0.5\textwidth}
+  \raggedleft\itshape\small
   \myname\\
   \addresslineone\\
   \addresslinetwo\\
@@ -105,22 +113,23 @@
   {\upshape\Letter}\ \href{mailto:\myemail}{\myemail}
 \end{minipage}
 
-\vspace{1.4em}
+\vspace{0.2em}
 
 % ---------------- Title block: title left, date right ----------------
+% Title about 1.2x body size with tight line spacing, in a half-width box,
+% as in the sample.
 \noindent
-\begin{minipage}[t]{0.66\textwidth}
+\begin{minipage}[t]{0.5\textwidth}
   \raggedright
-  {\LARGE\bfseries \proposaltitle\par}
-  \vspace{0.4em}
-  {\large\itshape Thesis Pre-proposal\par}
+  {\fontsize{14.4}{13.6}\selectfont\bfseries \proposaltitle\par}
+  {\itshape Thesis Pre-proposal\par}
 \end{minipage}%
 \hfill
-\begin{minipage}[t]{0.30\textwidth}
-  \raggedleft\large \proposaldate
+\begin{minipage}[t]{0.45\textwidth}
+  \raggedleft \proposaldate
 \end{minipage}
 
-\vspace{0.8em}
+\vspace{0.6em}
 
 % =====================================================================
 %  BODY -- SAMPLE TEXT, REPLACE WITH YOUR OWN
